@@ -945,7 +945,18 @@ function renderStory(lv) {
   box.innerHTML = "";
   lv.story.forEach((para, i) => {
     const p = document.createElement("p");
-    p.textContent = para;
+    // Kata kunci di cerita ditebalkan dan dijadikan HURUF KAPITAL
+    const re = new RegExp(`\\b${lv.key}\\b`, "gi");
+    let last = 0, m;
+    while ((m = re.exec(para))) {
+      p.append(para.slice(last, m.index));
+      const b = document.createElement("strong");
+      b.className = "key";
+      b.textContent = m[0].toUpperCase();
+      p.append(b);
+      last = m.index + m[0].length;
+    }
+    p.append(para.slice(last));
     p.style.animationDelay = `${0.15 + i * 0.35}s`;
     box.appendChild(p);
   });
